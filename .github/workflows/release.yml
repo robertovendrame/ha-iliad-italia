@@ -29,7 +29,7 @@ jobs:
           import re
           import sys
 
-          version = os.environ["VERSION"]
+          version = os.environ["VERSION"].strip()
           pattern = r"\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?"
           if not re.fullmatch(pattern, version):
               sys.exit(
@@ -47,7 +47,7 @@ jobs:
           import os
           import sys
 
-          version = os.environ["VERSION"]
+          version = os.environ["VERSION"].strip()
           with open("custom_components/iliad_ita/manifest.json", encoding="utf-8") as file:
               manifest = json.load(file)
 
@@ -68,7 +68,7 @@ jobs:
           import sys
           from pathlib import Path
 
-          version = os.environ["VERSION"]
+          version = os.environ["VERSION"].strip()
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           pattern = rf"^## \[{re.escape(version)}\].*?\n(.*?)(?=^## \[|\Z)"
           match = re.search(pattern, changelog, flags=re.MULTILINE | re.DOTALL)
@@ -87,6 +87,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
+          VERSION="$(printf '%s' "${VERSION}" | xargs)"
+
           EXTRA_ARGS=()
           if [[ "${VERSION}" == *-* ]]; then
             EXTRA_ARGS+=(--prerelease)
