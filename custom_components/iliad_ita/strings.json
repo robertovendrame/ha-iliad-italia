@@ -3,86 +3,168 @@
   "config": {
     "step": {
       "user": {
-        "title": "Configura Iliad Italia",
-        "description": "Aggiungi una SIM/account Iliad. Puoi configurarne più di uno nella stessa istanza Home Assistant.",
-        "data": {"name": "Nome SIM", "username": "ID utente Iliad", "password": "Password"}
+        "title": "Configure Iliad Italia",
+        "description": "Add an Iliad SIM/account. You can configure multiple accounts in the same Home Assistant instance.",
+        "data": {
+          "name": "SIM name",
+          "username": "Iliad user ID",
+          "password": "Password"
+        }
       },
       "reauth_confirm": {
-        "title": "Riautentica Iliad Italia",
-        "description": "Aggiorna la password dell'account Iliad configurato.",
-        "data": {"password": "Password"}
+        "title": "Reauthenticate Iliad Italia",
+        "description": "Update the password for the configured Iliad account.",
+        "data": {
+          "password": "Password"
+        }
       },
       "reconfigure": {
-        "title": "Riconfigura Iliad Italia",
-        "description": "Aggiorna il nome della SIM o le credenziali. L'ID utente deve restare associato allo stesso account.",
-        "data": {"name": "Nome SIM", "username": "ID utente Iliad", "password": "Password"}
+        "title": "Reconfigure Iliad Italia",
+        "description": "Update the SIM name or credentials. The Iliad user ID must remain associated with the same account.",
+        "data": {
+          "name": "SIM name",
+          "username": "Iliad user ID",
+          "password": "Password"
+        }
       }
     },
     "error": {
-      "cannot_connect": "Impossibile collegarsi a Iliad.",
-      "invalid_auth": "Credenziali Iliad non valide.",
-      "cannot_parse": "Login riuscito, ma la pagina consumi non è stata riconosciuta."
+      "cannot_connect": "Unable to connect to Iliad.",
+      "invalid_auth": "Invalid Iliad credentials.",
+      "cannot_parse": "Login succeeded, but the usage page could not be recognized."
     },
     "abort": {
-      "already_configured": "Questo account Iliad è già configurato in questa istanza.",
-      "reauth_successful": "Autenticazione Iliad aggiornata.",
-      "reconfigure_successful": "Configurazione Iliad aggiornata.",
-      "wrong_account": "L'ID utente non corrisponde all'account configurato."
+      "already_configured": "This Iliad account is already configured in this instance.",
+      "reauth_successful": "Iliad authentication updated.",
+      "reconfigure_successful": "Iliad configuration updated.",
+      "wrong_account": "The Iliad user ID does not match the configured account."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Opzioni SIM Iliad",
-        "description": "Configura le soglie per dati e credito e la frequenza di aggiornamento di questa SIM.",
+        "title": "Iliad SIM options",
+        "description": "Configure data and credit thresholds and the update frequency for this SIM.",
         "data": {
-          "data_threshold_gb": "Soglia dati residui (GB)",
-          "data_threshold_percent": "Soglia dati residui (%)",
-          "credit_threshold_eur": "Soglia credito (€)",
-          "update_interval_hours": "Intervallo aggiornamento (ore)"
+          "data_threshold_gb": "Remaining data threshold (GB)",
+          "data_threshold_percent": "Remaining data threshold (%)",
+          "credit_threshold_eur": "Credit threshold (€)",
+          "update_interval_hours": "Update interval (hours)"
         }
       }
     }
   },
   "entity": {
     "sensor": {
-      "account_user_id": {"name": "Utente Iliad"},
-      "phone_number": {"name": "Numero di telefono"},
-      "offer_name": {"name": "Offerta"},
-      "offer_price": {"name": "Costo offerta"},
-      "balance": {"name": "Credito"},
-      "data_allowance": {"name": "Plafond dati"},
-      "data_used": {"name": "Dati utilizzati"},
-      "data_remaining": {"name": "Dati residui"},
-      "data_total_calculated": {"name": "Dati totali calcolati"},
-      "data_used_percent": {"name": "Dati utilizzati percentuale"},
-      "data_remaining_percent": {"name": "Dati residui percentuale"},
-      "roaming_data_allowance": {"name": "Plafond dati estero"},
-      "roaming_data_used": {"name": "Dati utilizzati estero"},
-      "roaming_data_remaining": {"name": "Dati residui estero"},
-      "roaming_data_used_percent": {"name": "Dati utilizzati estero percentuale"},
-      "roaming_data_remaining_percent": {"name": "Dati residui estero percentuale"},
-      "calls_duration": {"name": "Durata chiamate"},
-      "calls_cost": {"name": "Costo chiamate"},
-      "sms_count": {"name": "SMS inviati"},
-      "sms_cost": {"name": "Costo SMS extra"},
-      "mms_count": {"name": "MMS inviati"},
-      "mms_cost": {"name": "Costo MMS"},
-      "period_start": {"name": "Inizio periodo"},
-      "period_end": {"name": "Fine periodo"},
-      "renewal_date": {"name": "Data rinnovo"},
-      "days_until_renewal": {"name": "Giorni al rinnovo"},
-      "average_daily_usage": {"name": "Consumo medio giornaliero stimato"},
-      "daily_budget_to_renewal": {"name": "Budget dati giornaliero fino al rinnovo"},
-      "projected_remaining_at_renewal": {"name": "Dati previsti al rinnovo"},
-      "last_update": {"name": "Ultimo aggiornamento"}
+      "account_user_id": {
+        "name": "Iliad user ID"
+      },
+      "phone_number": {
+        "name": "Phone number"
+      },
+      "offer_name": {
+        "name": "Offer"
+      },
+      "offer_price": {
+        "name": "Offer price"
+      },
+      "balance": {
+        "name": "Credit"
+      },
+      "data_allowance": {
+        "name": "Data allowance"
+      },
+      "data_used": {
+        "name": "Data used"
+      },
+      "data_remaining": {
+        "name": "Data remaining"
+      },
+      "data_total_calculated": {
+        "name": "Calculated total data"
+      },
+      "data_used_percent": {
+        "name": "Data used percentage"
+      },
+      "data_remaining_percent": {
+        "name": "Data remaining percentage"
+      },
+      "roaming_data_allowance": {
+        "name": "Roaming data allowance"
+      },
+      "roaming_data_used": {
+        "name": "Roaming data used"
+      },
+      "roaming_data_remaining": {
+        "name": "Roaming data remaining"
+      },
+      "roaming_data_used_percent": {
+        "name": "Roaming data used percentage"
+      },
+      "roaming_data_remaining_percent": {
+        "name": "Roaming data remaining percentage"
+      },
+      "calls_duration": {
+        "name": "Call duration"
+      },
+      "calls_cost": {
+        "name": "Call cost"
+      },
+      "sms_count": {
+        "name": "SMS sent"
+      },
+      "sms_cost": {
+        "name": "Extra SMS cost"
+      },
+      "mms_count": {
+        "name": "MMS sent"
+      },
+      "mms_cost": {
+        "name": "MMS cost"
+      },
+      "period_start": {
+        "name": "Period start"
+      },
+      "period_end": {
+        "name": "Period end"
+      },
+      "renewal_date": {
+        "name": "Renewal date"
+      },
+      "days_until_renewal": {
+        "name": "Days until renewal"
+      },
+      "average_daily_usage": {
+        "name": "Estimated average daily usage"
+      },
+      "daily_budget_to_renewal": {
+        "name": "Daily data budget until renewal"
+      },
+      "projected_remaining_at_renewal": {
+        "name": "Projected data remaining at renewal"
+      },
+      "last_update": {
+        "name": "Last update"
+      }
     },
     "binary_sensor": {
-      "offer_active": {"name": "Offerta attiva"},
-      "low_data": {"name": "Dati in esaurimento"},
-      "low_credit": {"name": "Credito basso"},
-      "projected_data_exhaustion": {"name": "Rischio esaurimento prima del rinnovo"}
+      "offer_active": {
+        "name": "Offer active"
+      },
+      "low_data": {
+        "name": "Low data"
+      },
+      "low_credit": {
+        "name": "Low credit"
+      },
+      "projected_data_exhaustion": {
+        "name": "Risk of data exhaustion before renewal"
+      }
     },
-    "button": {"refresh": {"name": "Aggiorna ora"}}
+    "button": {
+      "refresh": {
+        "name": "Refresh now"
+      }
+    }
   }
 }
