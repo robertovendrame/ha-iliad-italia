@@ -146,24 +146,28 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="account_user_id",
         translation_key="account_user_id",
+        name="Iliad user ID",
         icon="mdi:account-key-outline",
         value_fn=lambda data: data.account_user_id,
     ),
     IliadSensorEntityDescription(
         key="phone_number",
         translation_key="phone_number",
+        name="Phone number",
         icon="mdi:phone",
         value_fn=lambda data: data.phone_number,
     ),
     IliadSensorEntityDescription(
         key="offer_name",
         translation_key="offer_name",
+        name="Offer",
         icon="mdi:sim",
         value_fn=lambda data: data.offer_name,
     ),
     IliadSensorEntityDescription(
         key="offer_price",
         translation_key="offer_price",
+        name="Offer price",
         icon="mdi:cash-sync",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="EUR",
@@ -172,6 +176,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="balance",
         translation_key="balance",
+        name="Credit",
         icon="mdi:currency-eur",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="EUR",
@@ -180,6 +185,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_allowance",
         translation_key="data_allowance",
+        name="Data allowance",
         icon="mdi:database-check-outline",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -190,6 +196,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_used",
         translation_key="data_used",
+        name="Data used",
         icon="mdi:progress-download",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -200,6 +207,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_remaining",
         translation_key="data_remaining",
+        name="Data remaining",
         icon="mdi:progress-check",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -210,6 +218,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_total_calculated",
         translation_key="data_total_calculated",
+        name="Calculated total data",
         icon="mdi:database",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -220,6 +229,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_used_percent",
         translation_key="data_used_percent",
+        name="Data used percentage",
         icon="mdi:chart-donut",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
@@ -229,6 +239,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="data_remaining_percent",
         translation_key="data_remaining_percent",
+        name="Data remaining percentage",
         icon="mdi:chart-donut-variant",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
@@ -238,6 +249,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="roaming_data_allowance",
         translation_key="roaming_data_allowance",
+        name="Roaming data allowance",
         icon="mdi:earth",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -248,6 +260,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="roaming_data_used",
         translation_key="roaming_data_used",
+        name="Roaming data used",
         icon="mdi:earth-arrow-right",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -258,6 +271,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="roaming_data_remaining",
         translation_key="roaming_data_remaining",
+        name="Roaming data remaining",
         icon="mdi:earth-check",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -268,6 +282,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="roaming_data_used_percent",
         translation_key="roaming_data_used_percent",
+        name="Roaming data used percentage",
         icon="mdi:chart-donut",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
@@ -277,6 +292,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="roaming_data_remaining_percent",
         translation_key="roaming_data_remaining_percent",
+        name="Roaming data remaining percentage",
         icon="mdi:chart-donut-variant",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
@@ -286,6 +302,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="calls_duration",
         translation_key="calls_duration",
+        name="Call duration",
         icon="mdi:phone-outline",
         device_class=SensorDeviceClass.DURATION,
         state_class=SensorStateClass.MEASUREMENT,
@@ -296,6 +313,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="calls_cost",
         translation_key="calls_cost",
+        name="Call cost",
         icon="mdi:phone-alert-outline",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="EUR",
@@ -304,6 +322,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="sms_count",
         translation_key="sms_count",
+        name="SMS sent",
         icon="mdi:message-text-outline",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement="SMS",
@@ -313,6 +332,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="sms_cost",
         translation_key="sms_cost",
+        name="Extra SMS cost",
         icon="mdi:message-alert-outline",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="EUR",
@@ -321,6 +341,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="mms_count",
         translation_key="mms_count",
+        name="MMS sent",
         icon="mdi:message-image-outline",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement="MMS",
@@ -330,6 +351,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="mms_cost",
         translation_key="mms_cost",
+        name="MMS cost",
         icon="mdi:message-alert-outline",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement="EUR",
@@ -338,6 +360,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="period_start",
         translation_key="period_start",
+        name="Period start",
         icon="mdi:calendar-start",
         device_class=SensorDeviceClass.DATE,
         value_fn=lambda data: data.period_start,
@@ -345,6 +368,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="period_end",
         translation_key="period_end",
+        name="Period end",
         icon="mdi:calendar-end",
         device_class=SensorDeviceClass.DATE,
         value_fn=lambda data: data.period_end,
@@ -352,6 +376,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="renewal_date",
         translation_key="renewal_date",
+        name="Renewal date",
         icon="mdi:calendar-refresh",
         device_class=SensorDeviceClass.DATE,
         value_fn=_renewal_date_value,
@@ -359,6 +384,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="days_until_renewal",
         translation_key="days_until_renewal",
+        name="Days until renewal",
         icon="mdi:calendar-clock",
         device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement=UnitOfTime.DAYS,
@@ -368,6 +394,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="average_daily_usage",
         translation_key="average_daily_usage",
+        name="Estimated average daily usage",
         icon="mdi:speedometer",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement="GB/day",
@@ -377,6 +404,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="daily_budget_to_renewal",
         translation_key="daily_budget_to_renewal",
+        name="Daily data budget until renewal",
         icon="mdi:chart-timeline-variant",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement="GB/day",
@@ -386,6 +414,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="projected_remaining_at_renewal",
         translation_key="projected_remaining_at_renewal",
+        name="Projected data remaining at renewal",
         icon="mdi:chart-line",
         device_class=SensorDeviceClass.DATA_SIZE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -396,6 +425,7 @@ SENSORS: tuple[IliadSensorEntityDescription, ...] = (
     IliadSensorEntityDescription(
         key="last_update",
         translation_key="last_update",
+        name="Last update",
         icon="mdi:clock-check-outline",
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda data: data.fetched_at,
