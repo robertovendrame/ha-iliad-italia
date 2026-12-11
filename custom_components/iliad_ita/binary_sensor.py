@@ -32,6 +32,7 @@ from .coordinator import IliadDataUpdateCoordinator
 LOW_DATA_DESCRIPTION = BinarySensorEntityDescription(
     key="low_data",
     translation_key="low_data",
+    name="Low data",
     icon="mdi:database-alert-outline",
     device_class=BinarySensorDeviceClass.PROBLEM,
 )
@@ -39,6 +40,7 @@ LOW_DATA_DESCRIPTION = BinarySensorEntityDescription(
 LOW_CREDIT_DESCRIPTION = BinarySensorEntityDescription(
     key="low_credit",
     translation_key="low_credit",
+    name="Low credit",
     icon="mdi:cash-alert",
     device_class=BinarySensorDeviceClass.PROBLEM,
 )
@@ -46,6 +48,7 @@ LOW_CREDIT_DESCRIPTION = BinarySensorEntityDescription(
 PROJECTED_EXHAUSTION_DESCRIPTION = BinarySensorEntityDescription(
     key="projected_data_exhaustion",
     translation_key="projected_data_exhaustion",
+    name="Risk of data exhaustion before renewal",
     icon="mdi:chart-line-variant",
     device_class=BinarySensorDeviceClass.PROBLEM,
 )
@@ -53,6 +56,7 @@ PROJECTED_EXHAUSTION_DESCRIPTION = BinarySensorEntityDescription(
 OFFER_ACTIVE_DESCRIPTION = BinarySensorEntityDescription(
     key="offer_active",
     translation_key="offer_active",
+    name="Offer active",
     icon="mdi:sim-outline",
 )
 
