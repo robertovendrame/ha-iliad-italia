@@ -15,6 +15,7 @@ from .coordinator import IliadDataUpdateCoordinator
 REFRESH_BUTTON = ButtonEntityDescription(
     key="refresh",
     translation_key="refresh",
+    name="Refresh now",
     icon="mdi:refresh",
 )
 
