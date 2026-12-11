@@ -6,8 +6,8 @@ Custom integration non ufficiale per Home Assistant che legge i dati dell'Area P
 
 ## Versioni
 
-- stabile: **v0.6.0**
-- sviluppo/test: **v0.6.1-beta.1**
+- stabile: **v0.6.1**
+- sviluppo/test: nessuna pre-release corrente
 
 Le GitHub Releases sono il riferimento per installazione e aggiornamento tramite HACS. Le versioni `alpha`, `beta` e `rc` vengono pubblicate come pre-release e non sono consigliate a chi vuole semplicemente usare l'integrazione in produzione.
 
