@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.1-beta.2] - 2026-12-11
+
+### Fixed
+- Added complete English runtime translations for config flow, entities, binary sensors and buttons.
+- Entity names no longer fall back to the device name when Home Assistant is set to English, preventing new entities from being created with progressive IDs such as `_2`, `_3`, etc.
+
+### Notes
+- Existing entity IDs already stored in the Home Assistant entity registry are not renamed automatically. Their display names will use the corrected translations after updating; users who also want regenerated entity IDs can remove and re-add the integration or rename the entity IDs manually.
+
+
 ## [0.6.1-beta.1] - 2026-08-29
 
 ### Added
