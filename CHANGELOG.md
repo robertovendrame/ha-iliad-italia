@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.2-beta.1] - 2026-12-11
+
+### Fixed
+- Added explicit fallback names to every sensor, binary sensor and button entity description.
+- Home Assistant can now generate meaningful entity names and entity IDs even when runtime translation resolution is unavailable or fails for the active frontend language.
+
+### Tests
+- Added a regression test that verifies every translated entity description also defines an explicit fallback name.
+
+### Notes
+- This beta specifically targets issue #2, where a clean reinstall on Home Assistant 2026.11 still produced progressive entity IDs such as `_2`, `_3`, etc.
+- Italian and English runtime translations remain enabled; fallback names are intentionally English because Home Assistant uses translated names when translation resolution succeeds.
+
 ## [0.6.1] - 2026-12-11
 
 ### Added
