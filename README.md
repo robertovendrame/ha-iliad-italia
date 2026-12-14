@@ -6,8 +6,8 @@ Custom integration non ufficiale per Home Assistant che legge i dati dell'Area P
 
 ## Versioni
 
-- stabile: **v0.6.1**
-- sviluppo/test: nessuna pre-release corrente
+- ultima stabile: consulta le [GitHub Releases](https://github.com/robertovendrame/ha-iliad-italia/releases/latest)
+- versione del codice su main: **v0.6.2**
 
 Le GitHub Releases sono il riferimento per installazione e aggiornamento tramite HACS. Le versioni `alpha`, `beta` e `rc` vengono pubblicate come pre-release e non sono consigliate a chi vuole semplicemente usare l'integrazione in produzione.
 
@@ -39,7 +39,7 @@ Ogni account/SIM crea un device separato con:
 - binary sensor **Rischio esaurimento prima del rinnovo**;
 - binary sensor **Dati in esaurimento**;
 - binary sensor **Credito basso**;
-- dalla **v0.6.1-beta.1**, binary sensor **Offerta attiva**, basato sul periodo di riferimento reale;
+- dalla **v0.6.1**, binary sensor **Offerta attiva**, basato sul periodo di riferimento reale;
 - ultimo aggiornamento riuscito;
 - pulsante **Aggiorna ora**.
 
@@ -65,6 +65,21 @@ Questa integrazione non è attualmente nel catalogo HACS predefinito, quindi va 
 Gli aggiornamenti successivi vengono proposti normalmente da HACS.
 
 Per provare una pre-release, abilita la visualizzazione/installazione delle versioni beta per questa repository in HACS e scegli esplicitamente la versione desiderata. Per un'installazione normale usa la release stabile.
+
+### Nomi delle entità ed entity ID
+
+Dalla versione **0.6.2** tutte le entità dispongono di un nome di fallback in inglese, oltre alle traduzioni italiane e inglesi. Gli `unique_id` rimangono invariati e gli entity ID già registrati non vengono rinominati automaticamente.
+
+Se le entità mostrano ancora ID generici o progressivi (ad esempio `sensor.sim_davide_2`), non è necessario reinstallare l'integrazione né modificare i file `.storage`:
+
+1. Aggiorna alla versione 0.6.2 o successiva e riavvia Home Assistant.
+2. Verifica, se disponibile in **Impostazioni → Sistema → Formato ID entità**, che il formato includa il nome dell'entità.
+3. Vai in **Impostazioni → Dispositivi e servizi → Dispositivi** e apri il dispositivo della SIM.
+4. Dal menu **⋮** seleziona **Ricrea ID entità** (*Recreate entity IDs*).
+
+Prima di rigenerare gli ID, esegui un backup e verifica eventuali riferimenti nelle automazioni, negli script e nelle dashboard YAML, che potrebbero richiedere un aggiornamento. Non rigenerare gli ID se sono già corretti.
+
+La procedura è stata verificata dall'utente della [issue #2](https://github.com/robertovendrame/ha-iliad-italia/issues/2) con la beta 0.6.2-beta.1.
 
 ## Dashboard di esempio
 
@@ -112,7 +127,7 @@ Il prefisso dipende dal nome assegnato al device in Home Assistant e può quindi
 
 > **Nota:** la dashboard è un esempio grafico separato dall'integrazione e può essere personalizzata liberamente. Se condividi screenshot pubblicamente, verifica sempre di non mostrare numero di telefono o ID utente Iliad.
 
-Dalla `v0.6.1-beta.1` è disponibile anche il binary sensor **Offerta attiva**: puoi usarlo per rendere la dashboard consapevole delle SIM con periodo tariffario scaduto.
+Dalla `v0.6.1` è disponibile anche il binary sensor **Offerta attiva**: puoi usarlo per rendere la dashboard consapevole delle SIM con periodo tariffario scaduto.
 
 ## Multi-SIM
 
@@ -180,7 +195,7 @@ Il consumo medio giornaliero usa l'inizio reale del periodo. Il budget giornalie
 
 Queste proiezioni sono calcolate localmente e non sono valori forniti direttamente da Iliad.
 
-Dalla **v0.6.1-beta.1** è disponibile anche **Offerta attiva**. Se il periodo di riferimento letto dal portale è già scaduto, i sensori di rinnovo/proiezione che diventerebbero fuorvianti vengono resi non disponibili. Iliad può continuare a mostrare il plafond commerciale anche su una SIM senza periodo tariffario attivo: per questo il plafond, da solo, non va interpretato come traffico effettivamente utilizzabile.
+Dalla **v0.6.1** è disponibile anche **Offerta attiva**. Se il periodo di riferimento letto dal portale è già scaduto, i sensori di rinnovo/proiezione che diventerebbero fuorvianti vengono resi non disponibili. Iliad può continuare a mostrare il plafond commerciale anche su una SIM senza periodo tariffario attivo: per questo il plafond, da solo, non va interpretato come traffico effettivamente utilizzabile.
 
 Il sensore **Credito basso** resta volutamente un allarme sul saldo configurabile. Non prova a stabilire se il rinnovo riuscirà, perché il pagamento può dipendere anche dal metodo di pagamento automatico associato alla linea.
 
