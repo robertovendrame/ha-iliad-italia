@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-14
+
+### Fixed
+- Added explicit English fallback names to all 35 entities (30 sensors, four binary sensors and one button), preserving Italian and English translations.
+- Resolved the entity naming issue reported in #2, confirmed by the reporter using Home Assistant's native entity ID regeneration with the beta.
+
+### Notes
+- Existing entity unique IDs remain unchanged. Previously registered entity IDs are not automatically renamed, and removing/re-adding the integration may restore old registry entries.
+- If affected by generic or progressive entity IDs, update, restart Home Assistant and use the device's **Recreate entity IDs** action. Review existing dashboard and automation references before renaming.
+- Added static regression coverage for fallback names. Avoid manually editing Home Assistant's storage.
+
 ## [0.6.2-beta.1] - 2026-12-11
 
 ### Fixed
